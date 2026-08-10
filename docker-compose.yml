@@ -1,0 +1,11 @@
+services:
+  bot:
+    build: .
+    env_file: .env
+    volumes:
+      - jobbot-state:/data
+      - ./profile.md:/app/profile.md:ro
+    restart: unless-stopped
+
+volumes:
+  jobbot-state:
